@@ -1,4 +1,3 @@
-const systemPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 const storageKey = "ecologica-motion-override";
 const listeners = new Set();
 
@@ -15,9 +14,7 @@ function readOverride() {
 let override = readOverride();
 
 function isReduced() {
-  if (override === "full") return false;
-  if (override === "reduced") return true;
-  return systemPreference.matches;
+  return override === "reduced";
 }
 
 function updateDocumentMode() {
@@ -41,10 +38,6 @@ export const motionPreference = {
   },
 };
 
-systemPreference.addEventListener("change", () => {
-  if (override === null) updateDocumentMode();
-  notify();
-});
 updateDocumentMode();
 
 export function initMotionControl() {
@@ -53,26 +46,20 @@ export function initMotionControl() {
 
   const render = () => {
     const reduced = isReduced();
-    const hasOverride = override !== null;
-    button.textContent = hasOverride
-      ? "Usar ajuste del sistema"
-      : reduced ? "Activar animaciones" : "Reducir movimiento";
+    button.textContent = reduced ? "Activar animaciones" : "Reducir movimiento";
     button.setAttribute("aria-pressed", String(!reduced));
     button.setAttribute(
       "aria-label",
-      hasOverride
-        ? "Volver a respetar la preferencia de movimiento del sistema"
-        : reduced
-          ? "Activar las animaciones de esta página aunque el sistema prefiera movimiento reducido"
-          : "Reducir el movimiento de esta página",
+      reduced
+        ? "Activar las animaciones de esta página"
+        : "Reducir el movimiento de esta página",
     );
     button.title = button.getAttribute("aria-label");
   };
   const onClick = () => {
-    override = override === null ? (systemPreference.matches ? "full" : "reduced") : null;
+    override = isReduced() ? "full" : "reduced";
     try {
-      if (override === null) window.localStorage.removeItem(storageKey);
-      else window.localStorage.setItem(storageKey, override);
+      window.localStorage.setItem(storageKey, override);
     } catch (error) {
       console.warn("No se pudo guardar el ajuste de movimiento; se aplicará durante esta sesión.", error);
     }
