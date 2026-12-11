@@ -1,0 +1,254 @@
+@import url("./tokens.css");
+@import url("./base.css");
+@import url("./layout.css");
+@import url("./components.css");
+@import url("./motion.css");
+
+.page-transition-announcer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.page-curtain {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--white);
+  pointer-events: none;
+  visibility: hidden;
+  will-change: transform;
+}
+
+.page-curtain__shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.page-curtain__wave { fill: var(--forest-deep); }
+.page-curtain__content { position: relative; z-index: 1; text-align: center; opacity: 0; }
+.page-curtain__index { display: block; color: var(--leaf); font-size: 0.72rem; font-weight: 750; letter-spacing: 0.2em; }
+.page-curtain__title { margin: 0.8rem 1rem 1.4rem; font-family: var(--font-serif); font-size: clamp(2.8rem, 8vw, 7rem); font-style: italic; line-height: 0.98; }
+.page-curtain__brand { color: rgba(255, 255, 255, 0.66); font-size: 0.55rem; font-weight: 700; letter-spacing: 0.17em; }
+
+.hero__title-mask { display: inline-block; overflow: hidden; margin-bottom: -0.07em; padding-bottom: 0.07em; vertical-align: bottom; }
+.hero__title-mask > span { display: inline-block; animation: hero-mask-reveal 850ms var(--ease-out) both; }
+.hero__title-mask:nth-of-type(2) > span { animation-delay: 130ms; }
+@keyframes hero-mask-reveal {
+  from { clip-path: inset(0 0 100% 0); transform: translateY(0.16em); }
+  to { clip-path: inset(0 0 0 0); transform: translateY(0); }
+}
+
+.journey-view-controls { display: grid; gap: 0.5rem; margin-top: 0.65rem; }
+.journey-mode-toggle,
+.presentation-controls button {
+  min-height: 38px;
+  border: 1px solid rgba(36, 72, 58, 0.22);
+  background: rgba(255, 254, 249, 0.78);
+  color: var(--forest);
+  font: inherit;
+  font-size: 0.62rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+.journey-mode-toggle { display: flex; width: 100%; align-items: center; justify-content: space-between; padding: 0 0.8rem; }
+.journey-mode-toggle:hover,
+.presentation-controls button:not(:disabled):hover { border-color: var(--forest); background: var(--forest); color: var(--white); }
+.presentation-controls { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.presentation-controls[hidden] { display: none; }
+.presentation-controls button { display: flex; min-width: 105px; align-items: center; justify-content: center; gap: 0.45rem; padding: 0 0.75rem; }
+.presentation-controls button:disabled { opacity: 0.45; cursor: not-allowed; }
+.presentation-controls > span { color: var(--ink-soft); font-size: 0.62rem; font-variant-numeric: tabular-nums; font-weight: 750; letter-spacing: 0.08em; }
+
+html[data-view-mode="presentation"] main > :not(#viaje),
+html[data-view-mode="presentation"] .site-footer,
+html[data-view-mode="presentation"] .reading-progress { display: none !important; }
+html[data-view-mode="presentation"] #viaje { min-height: 100svh; padding-block: 0.75rem; }
+html[data-view-mode="presentation"] .planet-journey__intro,
+html[data-view-mode="presentation"] .expedition-nav { display: none; }
+html[data-view-mode="presentation"] .planet-journey__layout {
+  min-height: calc(100svh - 1.5rem);
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  align-items: center;
+  gap: clamp(1.2rem, 3vw, 3rem);
+}
+html[data-view-mode="presentation"] .planet-journey__visual { position: relative; top: auto; margin: 0; }
+html[data-view-mode="presentation"] .planet-stage { min-height: min(65svh, 650px); }
+html[data-view-mode="presentation"] .planet-journey__chapters { max-height: calc(100svh - 150px); overflow: auto; overscroll-behavior: contain; }
+html[data-view-mode="presentation"] .journey-chapter { display: none; min-height: 0; padding: 0.75rem 0; opacity: 1; transform: none; }
+html[data-view-mode="presentation"] .journey-chapter.is-active { display: flex; }
+html[data-view-mode="presentation"] .journey-view-controls {
+  position: fixed;
+  z-index: 30;
+  bottom: 1rem;
+  left: 50%;
+  width: min(440px, calc(100% - 2rem));
+  margin: 0;
+  padding: 0.65rem;
+  transform: translateX(-50%);
+  border: 1px solid var(--line);
+  background: rgba(245, 244, 236, 0.94);
+  box-shadow: 0 12px 35px rgba(20, 45, 37, 0.14);
+  backdrop-filter: blur(12px);
+}
+
+@media (max-width: 850px) {
+  html[data-view-mode="presentation"] .planet-journey__layout { grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); }
+  html[data-view-mode="presentation"] .planet-stage { min-height: 52svh; }
+}
+
+@media (max-width: 620px) {
+  .page-curtain__brand { font-size: 0.46rem; }
+  .journey-view-controls { margin-top: 0.55rem; }
+  html[data-view-mode="presentation"] #viaje { padding-block: 0; padding-bottom: 7rem; }
+  html[data-view-mode="presentation"] .planet-journey__layout { display: flex; min-height: 0; flex-direction: column; align-items: stretch; gap: 1rem; padding-top: 0.8rem; }
+  html[data-view-mode="presentation"] .planet-stage { min-height: 45svh; }
+  html[data-view-mode="presentation"] .planet-journey__chapters { max-height: none; overflow: visible; }
+  html[data-view-mode="presentation"] .journey-chapter { padding-block: 0.8rem; }
+  html[data-view-mode="presentation"] .journey-view-controls { bottom: 0.5rem; }
+}
+
+html[data-motion-mode="reduced"] .hero__title-mask > span { animation: none !important; clip-path: none; transform: none; }
+html[data-motion-mode="reduced"] .page-curtain { display: none; }
+html[data-motion-mode="reduced"] .journey-mode-toggle,
+html[data-motion-mode="reduced"] .presentation-controls button { transition: none; }
+
+.planet-stage-shell { position: relative; width: 100%; height: min(76svh, 760px); min-height: 550px; }
+.planet-stage-shell > .planet-stage { height: 100%; min-height: 0; }
+.earth-explorer-launch {
+  position: absolute;
+  z-index: 4;
+  top: 4.1rem;
+  left: 1rem;
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0 0.9rem;
+  border: 1px solid rgba(222, 239, 191, 0.5);
+  border-radius: 999px;
+  background: rgba(11, 32, 31, 0.68);
+  color: #f9fbf2;
+  font: inherit;
+  font-size: 0.67rem;
+  font-weight: 720;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+.earth-explorer-launch span { color: #d7edaa; font-size: 1.05rem; }
+.earth-explorer-launch:hover { transform: translateY(-2px); border-color: #d7edaa; background: rgba(35, 75, 58, 0.92); }
+.earth-explorer-launch:disabled { opacity: 0.65; cursor: progress; }
+.earth-explorer-launch:focus-visible,
+.earth-explorer__close:focus-visible,
+.earth-explorer__zoom button:focus-visible,
+.earth-explorer__regions button:focus-visible { outline: 2px solid #e4f6bd; outline-offset: 3px; }
+.planet-stage.is-explorer-expanded { position: fixed; z-index: 11000; inset: 0; width: 100vw; height: 100vh; height: 100dvh; min-height: 0; margin: 0; }
+.planet-stage[data-explorer-transitioning="true"] { pointer-events: none; }
+.planet-stage.is-explorer-expanded #planet-canvas { touch-action: none; }
+.planet-stage.is-explorer-expanded .planet-stage__hud,
+.planet-stage.is-explorer-expanded > .planet-stage__orbit,
+.planet-stage.is-explorer-expanded > .planet-stage__coordinate,
+.planet-stage.is-explorer-expanded > .planet-stage__pause,
+.planet-stage.is-explorer-expanded > .planet-stage__motion,
+.planet-stage[data-explorer-transitioning="true"] .planet-stage__hud,
+.planet-stage[data-explorer-transitioning="true"] > .planet-stage__orbit,
+.planet-stage[data-explorer-transitioning="true"] > .planet-stage__coordinate,
+.planet-stage[data-explorer-transitioning="true"] > .planet-stage__pause,
+.planet-stage[data-explorer-transitioning="true"] > .planet-stage__motion,
+.planet-stage.is-explorer-expanded > .earth-explorer-launch,
+.planet-stage[data-explorer-transitioning="true"] > .earth-explorer-launch { opacity: 0; visibility: hidden; }
+.earth-explorer-curtain { position: fixed; z-index: 11001; inset: 0; display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse at 50% 45%, #17372d 0%, #091815 48%, #020808 100%); clip-path: circle(0% at 50% 50%); pointer-events: none; will-change: clip-path; }
+.earth-explorer-curtain__label { color: #e4edcf; font-size: clamp(0.58rem, 0.9vw, 0.75rem); font-weight: 720; letter-spacing: 0.24em; opacity: 0; text-align: center; text-transform: uppercase; transform: translateY(8px); }
+.earth-explorer[hidden] { display: none; }
+.earth-explorer {
+  position: absolute;
+  z-index: 12;
+  inset: 0;
+  overflow: hidden;
+  color: #f9fbf2;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 48%, transparent 36%, rgba(3, 14, 17, 0.28) 100%);
+}
+.earth-explorer > * { pointer-events: auto; }
+.earth-explorer__topbar { position: absolute; z-index: 2; top: 1.2rem; right: 1.4rem; left: 1.4rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.earth-explorer__eyebrow { margin: 0 0 0.35rem; color: #c6d59c; font-size: 0.64rem; font-weight: 760; letter-spacing: 0.19em; }
+.earth-explorer__topbar h2 { margin: 0; color: #fffef9; font-family: var(--font-serif); font-size: clamp(1.6rem, 3vw, 2.45rem); font-style: italic; font-weight: 400; line-height: 1.05; }
+.earth-explorer__close { display: inline-flex; min-height: 42px; align-items: center; gap: 0.55rem; padding: 0 0.85rem; border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; background: rgba(5,20,20,0.66); color: #fffef9; font: inherit; font-size: 0.7rem; cursor: pointer; backdrop-filter: blur(10px); }
+.earth-explorer__close > span { font-size: 1.3rem; line-height: 1; }
+.earth-explorer__close kbd { padding: 0.15rem 0.32rem; border: 1px solid rgba(255,255,255,0.25); border-radius: 3px; color: rgba(255,255,255,0.65); font: inherit; font-size: 0.54rem; }
+.earth-explorer__telemetry { position: absolute; z-index: 2; top: 6rem; left: 1.4rem; width: min(380px, calc(100% - 2.8rem)); max-height: calc(100% - 12rem); overflow-y: auto; padding: 1.15rem 1.2rem; border: 1px solid rgba(224,238,205,0.2); background: rgba(7,24,25,0.82); box-shadow: 0 18px 55px rgba(0,0,0,0.22); backdrop-filter: blur(16px); }
+.earth-explorer__empty { display: flex; align-items: center; gap: 0.8rem; color: rgba(255,255,255,0.74); }
+.earth-explorer__empty[hidden], #earth-telemetry[hidden] { display: none; }
+.earth-explorer__empty > span { color: #c6d59c; font-size: 1.7rem; }
+.earth-explorer__empty p { margin: 0; font-size: 0.76rem; line-height: 1.7; }
+.earth-explorer__region-label { display: flex; align-items: center; gap: 0.55rem; margin: 0 0 0.5rem; color: #c6d59c; font-size: 0.62rem; font-weight: 720; letter-spacing: 0.12em; text-transform: uppercase; }
+.earth-explorer__beacon { width: 7px; height: 7px; border-radius: 50%; background: #e6a76c; box-shadow: 0 0 11px #e6a76c; }
+.earth-explorer__telemetry h3 { margin: 0; color: #fffef9; font-family: var(--font-serif); font-size: 1.65rem; font-style: italic; font-weight: 400; line-height: 1.1; }
+.earth-explorer__risk { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0.85rem 0; padding: 0.55rem 0; border-top: 1px solid rgba(255,255,255,0.16); border-bottom: 1px solid rgba(255,255,255,0.16); }
+.earth-explorer__risk span { color: rgba(255,255,255,0.63); font-size: 0.7rem; }
+.earth-explorer__risk strong { color: #ffc184; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.earth-explorer__risk[data-level="alto"] strong { color: #f4d18c; }
+.earth-explorer__detail { margin-top: 0.8rem; }
+.earth-explorer__detail h4, .earth-explorer__action h4 { margin: 0 0 0.35rem; color: #c6d59c; font-size: 0.64rem; font-weight: 760; letter-spacing: 0.1em; text-transform: uppercase; }
+.earth-explorer__detail ul { display: grid; gap: 0.3rem; margin: 0; padding-left: 1rem; color: rgba(255,255,255,0.75); font-size: 0.75rem; line-height: 1.55; }
+.earth-explorer__ods { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.earth-explorer__ods span { padding: 0.25rem 0.42rem; border: 1px solid rgba(198,213,156,0.3); color: #eef4dd; font-size: 0.62rem; }
+.earth-explorer__action { margin-top: 0.8rem; padding: 0.65rem 0.7rem; background: rgba(198,213,156,0.09); }
+.earth-explorer__action p { margin: 0; color: rgba(255,255,255,0.79); font-size: 0.74rem; line-height: 1.65; }
+.earth-explorer__disclaimer { margin: 0.7rem 0 0; color: rgba(255,255,255,0.48); font-size: 0.6rem; line-height: 1.5; }
+.earth-explorer__zoom { position: absolute; z-index: 2; top: 50%; right: 1.3rem; display: grid; gap: 0.4rem; transform: translateY(-50%); }
+.earth-explorer__zoom button { min-width: 42px; min-height: 42px; border: 1px solid rgba(255,255,255,0.27); background: rgba(5,20,20,0.72); color: #fffef9; font: inherit; font-size: 1.1rem; cursor: pointer; backdrop-filter: blur(9px); }
+.earth-explorer__zoom button:last-child { padding-inline: 0.65rem; font-size: 0.65rem; }
+.earth-explorer__zoom button:hover, .earth-explorer__close:hover { border-color: #c6d59c; background: rgba(35,75,58,0.9); }
+.earth-explorer__status { position: absolute; z-index: 2; right: 1rem; bottom: 5.4rem; left: 1rem; margin: 0; color: rgba(255,255,255,0.62); font-size: 0.64rem; text-align: center; pointer-events: none; }
+.earth-explorer__regions { position: absolute; z-index: 3; right: 1rem; bottom: 1rem; left: 1rem; display: flex; gap: 0.4rem; overflow-x: auto; padding: 0.45rem; border: 1px solid rgba(255,255,255,0.16); background: rgba(5,20,20,0.72); scrollbar-width: thin; backdrop-filter: blur(12px); }
+.earth-explorer__regions button { display: flex; min-width: 0; min-height: 42px; flex: 1 0 auto; align-items: center; justify-content: center; gap: 0.38rem; padding: 0 0.55rem; border: 1px solid transparent; background: transparent; color: rgba(255,255,255,0.72); font: inherit; font-size: 0.68rem; font-weight: 680; white-space: nowrap; cursor: pointer; transition: background 180ms ease, color 180ms ease, border-color 180ms ease; }
+.earth-explorer__regions button span { color: #c6d59c; font-size: 0.58rem; }
+.earth-explorer__regions button:hover, .earth-explorer__regions button[aria-pressed="true"] { border-color: rgba(198,213,156,0.42); background: rgba(198,213,156,0.13); color: #fffef9; }
+html.earth-explorer-open { overflow: hidden; }
+html[data-motion-mode="reduced"] .earth-explorer-launch,
+html[data-motion-mode="reduced"] .earth-explorer__regions button { transition: none; }
+
+@media (min-width: 621px) and (max-width: 850px) {
+  .planet-stage-shell { min-height: 500px; }
+}
+
+@media (max-width: 620px) {
+  .planet-stage-shell { height: min(76vw, 390px); min-height: 300px; }
+  .earth-explorer-launch { top: 3.8rem; left: 0.7rem; min-height: 40px; gap: 0.35rem; padding-inline: 0.65rem; font-size: 0.58rem; }
+  .earth-explorer__topbar { top: 0.65rem; right: 0.65rem; left: 0.8rem; align-items: start; gap: 0.5rem; }
+  .earth-explorer__eyebrow { font-size: 0.54rem; }
+  .earth-explorer__topbar h2 { max-width: 190px; font-size: 1.42rem; }
+  .earth-explorer__close { min-height: 42px; gap: 0.35rem; padding-inline: 0.55rem; font-size: 0.61rem; white-space: nowrap; }
+  .earth-explorer__close kbd { display: none; }
+  .earth-explorer__telemetry { top: auto; right: 0.65rem; bottom: 6.15rem; left: 0.65rem; width: auto; max-height: min(32vh, 250px); padding: 0.8rem; }
+  .earth-explorer__telemetry h3 { font-size: 1.35rem; }
+  .earth-explorer__empty p, .earth-explorer__detail ul, .earth-explorer__action p { font-size: 0.63rem; }
+  .earth-explorer__zoom { top: 50%; right: 0.65rem; gap: 0.3rem; }
+  .earth-explorer__zoom button { min-width: 42px; min-height: 42px; }
+  .earth-explorer__zoom button:last-child { min-width: 42px; padding-inline: 0.3rem; font-size: 0.5rem; }
+  .earth-explorer__status { right: 0.5rem; bottom: 4.95rem; left: 0.5rem; font-size: 0.56rem; }
+  .earth-explorer__regions { right: 0.5rem; bottom: 0.5rem; left: 0.5rem; gap: 0.2rem; padding: 0.3rem; }
+  .earth-explorer__regions button { min-height: 42px; gap: 0.25rem; padding-inline: 0.4rem; font-size: 0.6rem; }
+  html[data-view-mode="presentation"] .planet-stage-shell { height: 45svh; min-height: 0; }
+}
+
+html[data-view-mode="presentation"] .planet-stage-shell { height: min(65svh, 650px); min-height: 0; }
+html[data-view-mode="presentation"] .planet-stage-shell > .planet-stage { min-height: 0; }
+@media (min-width: 621px) and (max-width: 850px) {
+  html[data-view-mode="presentation"] .planet-stage-shell { height: 52svh; }
+}
+@media (max-width: 620px) {
+  html[data-view-mode="presentation"] .planet-stage-shell { height: 45svh; }
+}

@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Curso interactivo en español sobre sostenibilidad, los ODS, criterios ASG, economía circular y producción responsable." />
+    <meta name="theme-color" content="#f5f4ec" />
+    <title>Eco·lógica — sostenibilidad, circularidad y producción responsable</title>
+    <script>
+      try {
+        const preference = localStorage.getItem("ecologica-motion-override");
+        const reduced = preference === "reduced" || (preference !== "full" && matchMedia("(prefers-reduced-motion: reduce)").matches);
+        document.documentElement.dataset.motionMode = reduced ? "reduced" : "full";
+      } catch {
+        document.documentElement.dataset.motionMode = matchMedia("(prefers-reduced-motion: reduce)").matches ? "reduced" : "full";
+      }
+    </script>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="icon" href="./assets/leaf.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles/main.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+          "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js",
+          "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/ScrollTrigger.js",
+          "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.mjs"
+        }
+      }
+    </script>
+    <script type="module" src="./scripts/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="reading-progress" aria-hidden="true"><span class="reading-progress__bar"></span></div>
+
+    <header class="site-header">
+      <a class="brand" href="#inicio" aria-label="Eco·lógica, inicio">
+        <span class="brand__mark" aria-hidden="true">↗</span><span>eco<span class="brand__light">lógica</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#fundamentos">Fundamentos</a>
+        <a href="#planeta-en-riesgo">Planeta</a>
+        <a href="#agenda-2030">ODS</a>
+        <a href="#criterios-asg">ASG</a>
+        <a href="#ecodiseno">Ecodiseño</a>
+      </nav>
+      <a class="header-cta" href="#viaje">Explorar el curso <span aria-hidden="true">↘</span></a>
+    </header>
+
+    <main id="contenido">
+      <section class="hero section-shell" id="inicio" aria-labelledby="hero-title">
+        <div class="hero__copy">
+          <p class="eyebrow hero__eyebrow"><span class="status-dot"></span> Curso interactivo · cinco módulos</p>
+          <h1 id="hero-title" class="hero__title"><span class="hero__title-mask"><span>El futuro no se</span></span> <span class="hero__title-mask"><span class="serif-accent">espera.</span></span><br /><span class="hero__title-mask"><span>Se</span></span> <span class="hero__title-mask"><span class="text-highlight">cultiva.</span></span></h1>
+          <p class="hero__intro">Un recorrido para comprender los límites del planeta, imaginar economías regenerativas y convertir la sostenibilidad en decisiones concretas.</p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#viaje">Comenzar el recorrido <span aria-hidden="true">↘</span></a>
+            <a class="text-link" href="#fuentes">Ver fuentes <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="hero__note"><span class="hero__note-icon" aria-hidden="true">✳</span><span>De los sistemas globales a las decisiones locales.<br /><strong>Aprender también es actuar.</strong></span></div>
+        </div>
+        <div class="hero-art" aria-label="Ilustración de una planta que crece alrededor de un planeta">
+          <div class="hero-art__halo hero-art__halo--outer"></div><div class="hero-art__halo hero-art__halo--inner"></div>
+          <div class="hero-art__orbit hero-art__orbit--one"><span></span></div><div class="hero-art__orbit hero-art__orbit--two"><span></span></div>
+          <svg class="hero-art__plant" viewBox="0 0 360 400" role="img" aria-labelledby="plant-title">
+            <title id="plant-title">Una planta crece alrededor de un planeta</title>
+            <defs><linearGradient id="planet-gradient" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#d8e6ae" /><stop offset="1" stop-color="#88a875" /></linearGradient></defs>
+            <circle cx="181" cy="197" r="115" fill="url(#planet-gradient)" />
+            <path d="M92 193c31-28 66-29 92-8 22-38 62-52 96-36-16 49-46 79-88 84-26 30-58 39-95 23-10-20-11-41-5-63Z" fill="#627f5b" opacity=".8" />
+            <path d="M180 321c-2-49-2-90 7-134 6-29 18-56 39-83" fill="none" stroke="#284b3d" stroke-linecap="round" stroke-width="8" />
+            <path d="M185 219c-41 0-65-17-72-49 36-8 64 6 76 41M201 172c-3-38 12-64 45-77 14 34 3 62-34 83M186 272c-34-4-52-23-54-56 34-2 55 15 59 50" fill="#edf0d5" stroke="#284b3d" stroke-width="4" />
+            <path d="M164 331h60" stroke="#284b3d" stroke-linecap="round" stroke-width="7" />
+          </svg>
+          <div class="hero-art__label hero-art__label--top"><span>01</span> Cuidar el equilibrio</div>
+          <div class="hero-art__label hero-art__label--bottom"><span class="status-dot"></span> Sistemas vivos, futuros compartidos</div>
+          <span class="hero-art__spark hero-art__spark--one" aria-hidden="true">✳</span><span class="hero-art__spark hero-art__spark--two" aria-hidden="true">·</span>
+        </div>
+        <a class="scroll-cue" href="#viaje"><span></span> Desliza para descubrir</a>
+      </section>
+
+      <section class="intro-strip reveal" aria-label="Idea clave"><p>Un planeta habitable no es un lujo. <span>Es la base de todo lo demás.</span></p><span class="intro-strip__asterisk" aria-hidden="true">✳</span></section>
+
+      <section class="planet-journey" id="viaje" aria-labelledby="journey-title">
+        <div class="section-shell planet-journey__intro reveal">
+          <div><p class="eyebrow"><span class="section-index">01—05</span> Un viaje por sistemas vivos</p><h2 id="journey-title">Mira más cerca.<br /><span class="serif-accent">Piensa en grande.</span></h2></div>
+          <p>Cinco módulos conectan ciencia, políticas públicas y producción responsable. El planeta cambia contigo; cada capítulo aporta una nueva perspectiva.</p>
+        </div>
+
+        <div class="section-shell planet-journey__layout">
+          <aside class="planet-journey__visual" aria-label="Visualización interactiva de la Tierra">
+            <div class="planet-stage-shell" id="planet-stage-shell">
+              <div class="planet-stage" id="planet-stage" data-scene="foundations">
+                <canvas id="planet-canvas" role="group" tabindex="0" aria-label="Globo terrestre interactivo. Arrastra con el ratón o el dedo para girarlo; al enfocarlo, usa las teclas de flecha.">Representación interactiva de la Tierra con atmósfera y ciclos de regeneración.</canvas>
+                <canvas id="planet-canvas-fallback" hidden aria-hidden="true"></canvas>
+                <div class="planet-stage__orbit planet-stage__orbit--one" aria-hidden="true"></div><div class="planet-stage__orbit planet-stage__orbit--two" aria-hidden="true"></div>
+                <div class="planet-stage__hud" aria-live="polite" aria-atomic="true">
+                  <p class="planet-stage__eyebrow"><span class="planet-stage__signal"></span><span id="planet-scene-index">01 / 05 — FUNDAMENTOS</span></p>
+                  <h3 id="planet-scene-title">Sostenibilidad: un equilibrio vivo</h3>
+                  <p id="planet-scene-copy">Una mirada que conecta bienestar social, viabilidad económica y límites ambientales para pensar el desarrollo a largo plazo.</p>
+                  <div class="planet-stage__status"><span>SEÑAL ACTIVA</span><strong id="planet-scene-status">Sistemas conectados</strong></div>
+                </div>
+                <button class="earth-explorer-launch" id="earth-explorer-open" type="button" disabled><span aria-hidden="true">⤢</span> Explorar Tierra en 3D</button>
+                <button class="planet-stage__pause" id="planet-pause" type="button" aria-label="Pausar animación del planeta" aria-pressed="false"><span data-pause-icon aria-hidden="true">Ⅱ</span></button>
+                <button class="planet-stage__motion" id="motion-mode-toggle" type="button" aria-pressed="false">Activar animaciones</button>
+                <span class="planet-stage__coordinate planet-stage__coordinate--one" aria-hidden="true">38°N / 23°E</span><span class="planet-stage__coordinate planet-stage__coordinate--two" aria-hidden="true">EARTH SYSTEM · LIVE</span>
+                <section class="earth-explorer" id="earth-explorer" aria-hidden="true" hidden>
+                  <header class="earth-explorer__topbar">
+                    <div><p class="earth-explorer__eyebrow">OBSERVATORIO · TIERRA 01—07</p><h2 id="earth-explorer-title">Regiones en transformación</h2></div>
+                    <button class="earth-explorer__close" id="earth-explorer-close" type="button"><span aria-hidden="true">×</span> Cerrar explorador <kbd>ESC</kbd></button>
+                  </header>
+                  <div class="earth-explorer__zoom" role="group" aria-label="Controles de zoom del globo">
+                    <button id="earth-zoom-in" type="button" aria-label="Acercar">+</button>
+                    <button id="earth-zoom-out" type="button" aria-label="Alejar">−</button>
+                    <button id="earth-zoom-reset" type="button">Resetear vista</button>
+                  </div>
+                  <aside class="earth-explorer__telemetry" aria-label="Telemetría ambiental">
+                    <div class="earth-explorer__empty" id="earth-telemetry-empty"><span aria-hidden="true">◎</span><p>Selecciona una baliza en el globo o en la barra inferior para consultar su contexto ambiental.</p></div>
+                    <article id="earth-telemetry" aria-live="polite" aria-atomic="true" hidden>
+                      <p class="earth-explorer__region-label"><span class="earth-explorer__beacon" aria-hidden="true"></span><span id="earth-region-coordinates"></span></p>
+                      <h3 id="earth-region-name"></h3>
+                      <p class="earth-explorer__risk"><span>Riesgo cualitativo</span><strong id="earth-risk-level"></strong></p>
+                      <div class="earth-explorer__detail"><h4>Presiones clave</h4><ul id="earth-threats"></ul></div>
+                      <div class="earth-explorer__detail"><h4>ODS relacionados</h4><div class="earth-explorer__ods" id="earth-ods"></div></div>
+                      <div class="earth-explorer__action"><h4>Respuesta y acción</h4><p id="earth-action"></p></div>
+                      <p class="earth-explorer__disclaimer">Síntesis educativa: el riesgo es cualitativo y no sustituye datos ni evaluaciones locales.</p>
+                    </article>
+                  </aside>
+                  <p class="earth-explorer__status" id="earth-explorer-status" role="status" aria-live="polite">Arrastra o usa flechas para girar · rueda/pellizco para zoom · teclas 1–7</p>
+                  <nav class="earth-explorer__regions" id="earth-region-nav" aria-label="Saltar a una región">
+                    <button type="button" data-earth-region="amazon" aria-pressed="false"><span>01</span> Amazonía</button>
+                    <button type="button" data-earth-region="iberia" aria-pressed="false"><span>02</span> Mediterráneo</button>
+                    <button type="button" data-earth-region="tuvalu" aria-pressed="false"><span>03</span> Tuvalu</button>
+                    <button type="button" data-earth-region="sahel" aria-pressed="false"><span>04</span> Sahel oriental</button>
+                    <button type="button" data-earth-region="arctic" aria-pressed="false"><span>05</span> Ártico</button>
+                    <button type="button" data-earth-region="ganges" aria-pressed="false"><span>06</span> Ganges</button>
+                    <button type="button" data-earth-region="reef" aria-pressed="false"><span>07</span> Arrecife</button>
+                  </nav>
+                </section>
+              </div>
+            </div>
+            <div class="planet-stage__caption"><span>Una Tierra, muchos futuros</span><span>Arrastra para girar · Flechas del teclado · Desplázate</span></div>
+            <nav class="expedition-nav" aria-label="Módulos del curso">
+              <a href="#fundamentos" aria-current="step"><span>01</span> Bases</a><a href="#planeta-en-riesgo"><span>02</span> Riesgos</a><a href="#agenda-2030"><span>03</span> ODS</a><a href="#criterios-asg"><span>04</span> ASG</a><a href="#ecodiseno"><span>05</span> Diseñar</a>
+            </nav>
+            <div class="journey-view-controls">
+              <button class="journey-mode-toggle" id="journey-mode-toggle" type="button" aria-pressed="false">Modo presentación <span aria-hidden="true">↗</span></button>
+              <div class="presentation-controls" id="presentation-controls" hidden>
+                <button id="module-previous" type="button" aria-label="Ir al módulo anterior"><span aria-hidden="true">←</span> Anterior</button>
+                <span id="module-step" aria-live="polite">01 / 05</span>
+                <button id="module-next" type="button" aria-label="Ir al módulo siguiente">Siguiente <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </aside>
+
+          <div class="planet-journey__chapters">
+            <article class="journey-chapter is-active" id="fundamentos" data-story-scene="foundations" aria-labelledby="foundations-title">
+              <p class="eyebrow"><span class="section-index">MÓDULO 01</span> Fundamentos y transición económica</p>
+              <h3 id="foundations-title">Progreso que<br /><span class="serif-accent">puede perdurar.</span></h3>
+              <p class="journey-chapter__lead">La sostenibilidad exige satisfacer necesidades presentes sin comprometer la capacidad de las generaciones futuras para satisfacer las propias.</p>
+              <p>Esta definición se popularizó con <em>Nuestro futuro común</em>, informe de la Comisión Mundial sobre Medio Ambiente y Desarrollo presidida por Gro Harlem Brundtland, publicado en 1987. No es una meta aislada: implica decisiones ambientales, sociales y económicas coherentes.</p>
+              <div class="module-card-grid module-card-grid--three">
+                <article class="module-card"><span class="module-card__index">01 / AMBIENTAL</span><h4>Límites ecológicos</h4><p>Proteger clima, agua, suelos y biodiversidad que hacen posible la vida y la actividad económica.</p></article>
+                <article class="module-card"><span class="module-card__index">02 / SOCIAL</span><h4>Derechos y equidad</h4><p>Promover salud, educación, igualdad, trabajo digno y participación sin dejar a nadie atrás.</p></article>
+                <article class="module-card"><span class="module-card__index">03 / ECONÓMICA</span><h4>Prosperidad viable</h4><p>Crear valor y medios de vida duraderos sin trasladar costes a otras comunidades o generaciones.</p></article>
+              </div>
+              <h4 class="module-subhead">De una sola vía a ciclos de valor</h4>
+              <p>La economía lineal suele seguir “extraer, producir, consumir y desechar”. La circular busca prevenir residuos desde el diseño, conservar productos en uso y regenerar sistemas naturales; reciclar es una estrategia, no la única.</p>
+              <div class="cycle-explorer cycle-explorer--journey">
+                <div class="cycle-explorer__controls" role="group" aria-label="Compara los modelos económicos">
+                  <button class="model-button is-active" type="button" data-model="circular" aria-pressed="true">Circular <span>↻</span></button><button class="model-button" type="button" data-model="linear" aria-pressed="false">Lineal <span>→</span></button>
+                </div>
+                <div class="cycle-diagram" data-diagram="circular" data-particle-diagram>
+                  <svg class="cycle-diagram__svg journey-cycle__svg" viewBox="0 0 390 250" role="img" aria-labelledby="journey-cycle-title journey-cycle-description">
+                    <title id="journey-cycle-title">Comparativa de recorridos lineal y circular</title><desc id="journey-cycle-description">El ciclo circular conecta diseñar, producir, reparar y recuperar. El recorrido lineal termina en desecho.</desc>
+                    <defs><marker id="journey-arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8" fill="none" stroke="#bfd896" stroke-width="1.5" /></marker><marker id="journey-arrow-clay" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8" fill="none" stroke="#dc9b7c" stroke-width="1.5" /></marker></defs>
+                    <g class="cycle-path cycle-path--circular particle-flow"><path class="cycle-path__track" data-flow-path="circular" data-flow-start="0.548" d="M116 46 C165 15 244 18 283 58 C323 99 316 159 275 191 C232 224 155 223 113 190 C70 156 72 85 116 46Z" marker-end="url(#journey-arrow-green)" /><path class="cycle-path__flow" d="M116 46 C165 15 244 18 283 58 C323 99 316 159 275 191 C232 224 155 223 113 190 C70 156 72 85 116 46Z" /><circle class="journey-particle" cx="244.5" cy="207.2" r="5" /><circle class="journey-particle" cx="82.1" cy="115.2" r="3.5" /><circle class="journey-particle" cx="253.4" cy="37.5" r="2.5" /><circle class="cycle-node cycle-node--step-1" cx="118" cy="48" r="31" /><circle class="cycle-node cycle-node--step-2" cx="282" cy="58" r="31" /><circle class="cycle-node cycle-node--step-3" cx="275" cy="190" r="31" /><circle class="cycle-node cycle-node--step-4" cx="113" cy="190" r="31" /><text x="118" y="52">Diseñar</text><text x="282" y="62">Producir</text><text x="275" y="187"><tspan x="275">Reparar</tspan><tspan x="275" dy="13">y reutilizar</tspan></text><text x="113" y="187"><tspan x="113">Recuperar</tspan><tspan x="113" dy="13">materiales</tspan></text></g>
+                    <g class="cycle-path cycle-path--linear particle-flow"><path class="cycle-path__track" data-flow-path="linear" data-flow-start="0.18" d="M56 126 H336" marker-end="url(#journey-arrow-clay)" /><path class="cycle-path__flow" d="M56 126 H336" /><circle class="journey-particle journey-particle--linear" cx="106.4" cy="126" r="4.6" /><circle class="journey-particle journey-particle--linear" cx="176.4" cy="126" r="4" /><circle class="journey-particle journey-particle--linear" cx="246.4" cy="126" r="3.4" /><circle class="journey-particle journey-particle--linear" cx="316.4" cy="126" r="2.8" /><circle class="cycle-node cycle-node--step-1" cx="66" cy="126" r="31" /><circle class="cycle-node cycle-node--step-2" cx="195" cy="126" r="31" /><circle class="cycle-node cycle-node--waste cycle-node--step-3" cx="324" cy="126" r="31" /><text x="66" y="122"><tspan x="66">Extraer</tspan><tspan x="66" dy="13">y producir</tspan></text><text x="195" y="130">Consumir</text><text x="324" y="130">Desechar</text></g>
+                  </svg>
+                  <div class="cycle-diagram__caption"><span class="cycle-state-label">Ciclo regenerativo</span><span>Prevenir · Reparar · Reutilizar</span></div>
+                </div>
+                <div class="cycle-explorer__explanation" aria-live="polite"><span class="explanation-icon" aria-hidden="true">✳</span><p class="cycle-explanation">Diseñar para durar y reparar reduce residuos antes de que se generen. Reciclar ayuda, pero conviene evitar y reutilizar primero.</p></div>
+              </div>
+              <div class="module-callout"><strong>Hitos que orientan la acción</strong><p><b>Agenda 2030:</b> aprobada por la ONU en 2015, reúne 17 ODS y 169 metas. Sus “5 P” son Personas, Planeta, Prosperidad, Paz y Partenariado (alianzas). <b>Acuerdo de París:</b> adoptado en la COP21, busca mantener el calentamiento muy por debajo de 2 °C y proseguir esfuerzos para limitarlo a 1,5 °C; no debe resumirse como una garantía de que ese límite ya esté asegurado.</p></div>
+              <div class="five-p-grid" aria-label="Los 17 Objetivos de Desarrollo Sostenible agrupados en las cinco P">
+                <article><b>Personas</b><p>1 Fin de la pobreza · 2 Hambre cero · 3 Salud y bienestar · 4 Educación de calidad · 5 Igualdad de género</p></article>
+                <article><b>Planeta</b><p>6 Agua limpia y saneamiento · 12 Producción y consumo responsables · 13 Acción por el clima · 14 Vida submarina · 15 Vida de ecosistemas terrestres</p></article>
+                <article><b>Prosperidad</b><p>7 Energía asequible y no contaminante · 8 Trabajo decente y crecimiento económico · 9 Industria, innovación e infraestructura · 10 Reducción de las desigualdades · 11 Ciudades y comunidades sostenibles</p></article>
+                <article><b>Paz</b><p>16 Paz, justicia e instituciones sólidas</p></article>
+                <article><b>Partenariado</b><p>17 Alianzas para lograr los objetivos</p></article>
+              </div>
+              <p class="journey-source">Fuentes: Comisión Brundtland (1987); ONU, Agenda 2030; CMNUCC, Acuerdo de París.</p>
+            </article>
+
+            <article class="journey-chapter" id="planeta-en-riesgo" data-story-scene="risk" aria-labelledby="risk-title">
+              <p class="eyebrow"><span class="section-index">MÓDULO 02</span> Planeta en riesgo y desafíos globales</p>
+              <h3 id="risk-title">La salud del planeta<br /><span class="serif-accent">también es la nuestra.</span></h3>
+              <p class="journey-chapter__lead">Cambio climático, pérdida de biodiversidad y contaminación interactúan con desigualdades y vulnerabilidades. Los riesgos se distribuyen de forma desigual y exigen respuestas coordinadas.</p>
+              <div class="module-card-grid module-card-grid--two">
+                <article class="module-card"><span class="module-card__index">CAMBIO CLIMÁTICO</span><h4>Un sistema en transformación</h4><p>Las emisiones humanas calientan la atmósfera, el océano y la tierra. Mitigación —reducir emisiones y aumentar sumideros— y adaptación —reducir daños— son complementarias.</p></article>
+                <article class="module-card"><span class="module-card__index">BIODIVERSIDAD</span><h4>La trama de la vida</h4><p>La degradación de hábitats, explotación directa, cambio climático, contaminación y especies invasoras presionan especies y ecosistemas.</p></article>
+              </div>
+              <h4 class="module-subhead">Cinco formas de contaminación, muchos efectos</h4>
+              <div class="topic-chip-grid">
+                <article><b>Atmosférica</b><p>Partículas y gases dañan la salud y los ecosistemas; algunos contaminantes también alteran el clima.</p></article>
+                <article><b>Hídrica</b><p>Vertidos, nutrientes, plásticos y sustancias peligrosas afectan aguas continentales y marinas.</p></article>
+                <article><b>Del suelo</b><p>Residuos y químicos pueden degradar suelos, afectar organismos y llegar a agua o alimentos.</p></article>
+                <article><b>Lumínica</b><p>Luz artificial nocturna altera ciclos biológicos, fauna y observación del cielo.</p></article>
+                <article><b>Acústica</b><p>El ruido del transporte y otras actividades afecta descanso, comunicación y fauna.</p></article>
+              </div>
+              <div class="module-callout"><strong>Justicia, salud y gobernanza</strong><p>La desigualdad de ingresos, la pobreza energética, las emergencias sociales y la capacidad desigual de adaptación condicionan quién sufre los impactos y quién puede responder. Los desplazamientos vinculados al clima suelen combinar factores ambientales, económicos y políticos; “refugiado climático” no es una categoría general reconocida por el derecho internacional.</p></div>
+              <div class="journey-stat"><span class="journey-stat__value" data-count-to="30">30</span><span><strong>por ciento para 2030</strong><small>Meta global de conservación de áreas terrestres, aguas continentales y marinas (Marco Mundial de Biodiversidad Kunming–Montreal).</small></span></div>
+              <h4 class="module-subhead">Enfoque One Health y conservación</h4>
+              <p>One Health (Una sola salud) integra salud humana, animal y de los ecosistemas. La evaluación global de IPBES de 2019 estimó que alrededor de un millón de especies están amenazadas de extinción, muchas en décadas, si no se reducen los impulsores de pérdida.</p>
+              <p>El marco Kunming–Montreal (COP15, 2022) incluye metas de conservar y gestionar eficazmente al menos el 30 % de áreas terrestres, aguas continentales y zonas costeras y marinas para 2030, y de restaurar al menos el 30 % de los ecosistemas degradados. En España, la Red Natura 2000 es una red europea de áreas de conservación; el Listado de Especies Silvestres en Régimen de Protección Especial (LESRPE) y el Catálogo Español de Especies Amenazadas (CEEA) se regulan en el marco estatal del Real Decreto 139/2011 y sus modificaciones. La inclusión en un listado y las medidas aplicables dependen de la normativa vigente y del taxón concreto.</p>
+              <p class="journey-source">Referencias: IPCC AR6; IPBES (2019); OMS y socios, One Health; Convenio sobre Diversidad Biológica, Marco Kunming–Montreal; MITECO y BOE.</p>
+            </article>
+
+            <article class="journey-chapter" id="agenda-2030" data-story-scene="ods" aria-labelledby="ods-title">
+              <p class="eyebrow"><span class="section-index">MÓDULO 03</span> Agenda 2030 y ODS</p>
+              <h3 id="ods-title">Metas compartidas,<br /><span class="serif-accent">acción local.</span></h3>
+              <p class="journey-chapter__lead">Los Objetivos de Desarrollo del Milenio (ODM), adoptados en 2000 con horizonte 2015, precedieron a la Agenda 2030. En 2015, los 193 Estados miembros de la ONU acordaron 17 ODS y 169 metas universales e interconectadas.</p>
+              <div class="timeline" aria-label="Cronología del desarrollo sostenible">
+                <div><span>2000</span><p>Ocho ODM focalizan la cooperación mundial hasta 2015.</p></div><div><span>2015</span><p>La Agenda 2030 amplía el marco a 17 ODS y 169 metas.</p></div><div><span>2030</span><p>Horizonte común para acelerar avances y revisar brechas.</p></div>
+              </div>
+              <p>Selecciona un objetivo para explorar su propósito y ejemplos de acción. Los ODS no son una lista de proyectos aislados: sus metas pueden reforzarse o entrar en tensión y deben contextualizarse.</p>
+              <div class="ods-explorer" id="ods-explorer">
+                <div class="ods-tabs" role="tablist" aria-label="Explorador de Objetivos de Desarrollo Sostenible">
+                  <button type="button" role="tab" id="ods-tab-4" aria-controls="ods-panel-4" aria-selected="true" data-ods="4">ODS 4</button>
+                  <button type="button" role="tab" id="ods-tab-5" aria-controls="ods-panel-5" aria-selected="false" tabindex="-1" data-ods="5">ODS 5</button>
+                  <button type="button" role="tab" id="ods-tab-9" aria-controls="ods-panel-9" aria-selected="false" tabindex="-1" data-ods="9">ODS 9</button>
+                  <button type="button" role="tab" id="ods-tab-12" aria-controls="ods-panel-12" aria-selected="false" tabindex="-1" data-ods="12">ODS 12</button>
+                  <button type="button" role="tab" id="ods-tab-13" aria-controls="ods-panel-13" aria-selected="false" tabindex="-1" data-ods="13">ODS 13</button>
+                  <button type="button" role="tab" id="ods-tab-14" aria-controls="ods-panel-14" aria-selected="false" tabindex="-1" data-ods="14">ODS 14</button>
+                </div>
+                <div class="ods-panels" aria-live="polite">
+                  <article class="ods-panel" id="ods-panel-4" role="tabpanel" aria-labelledby="ods-tab-4" data-ods-panel="4"><span class="module-card__index">EDUCACIÓN DE CALIDAD</span><h4>Aprender durante toda la vida</h4><p>Busca una educación inclusiva, equitativa y de calidad. La meta 4.7 conecta aprendizaje, derechos humanos, igualdad de género, ciudadanía global y desarrollo sostenible.</p><p><b>En la práctica:</b> alfabetización mediática y climática, acceso inclusivo, participación y proyectos de ciudadanía global.</p></article>
+                  <article class="ods-panel" id="ods-panel-5" role="tabpanel" aria-labelledby="ods-tab-5" data-ods-panel="5" hidden><span class="module-card__index">IGUALDAD DE GÉNERO</span><h4>Derechos, oportunidades y voz</h4><p>Persigue la igualdad de género y el empoderamiento de mujeres y niñas. La meta 5.5 promueve participación plena y oportunidades de liderazgo.</p><p><b>En la práctica:</b> prevenir discriminación y violencia, revisar brechas salariales y facilitar representación en decisiones.</p></article>
+                  <article class="ods-panel" id="ods-panel-9" role="tabpanel" aria-labelledby="ods-tab-9" data-ods-panel="9" hidden><span class="module-card__index">INDUSTRIA, INNOVACIÓN E INFRAESTRUCTURA</span><h4>Resiliencia con inclusión</h4><p>Promueve infraestructura fiable y sostenible, industrialización inclusiva e innovación. La meta 9.4 plantea modernizar industrias para mejorar eficiencia en recursos y adoptar tecnologías y procesos limpios.</p><p><b>En la práctica:</b> ecodiseño, eficiencia material y energética, investigación y acceso a infraestructuras resilientes.</p></article>
+                  <article class="ods-panel" id="ods-panel-12" role="tabpanel" aria-labelledby="ods-tab-12" data-ods-panel="12" hidden><span class="module-card__index">PRODUCCIÓN Y CONSUMO RESPONSABLES</span><h4>Hacer más y mejor con menos</h4><p>Impulsa el uso eficiente de recursos, la prevención de residuos y la información para estilos de vida sostenibles. La meta 12.1 insta a aplicar el Marco Decenal de Programas sobre Consumo y Producción Sostenibles (10YFP), adoptado en 2012 para el periodo 2012–2022 y vinculado a One Planet Network; no implica que el periodo original siga abierto.</p><p><b>En España:</b> la Estrategia Española de Economía Circular (España Circular 2030) establece una hoja de ruta para transitar hacia un modelo más circular.</p></article>
+                  <article class="ods-panel" id="ods-panel-13" role="tabpanel" aria-labelledby="ods-tab-13" data-ods-panel="13" hidden><span class="module-card__index">ACCIÓN POR EL CLIMA</span><h4>Mitigar, adaptarse y prepararse</h4><p>Incorpora medidas climáticas en políticas y planificación, fortalece resiliencia y mejora educación y capacidad institucional. Se implementa en coherencia con la CMNUCC y el Acuerdo de París.</p><p><b>En la práctica:</b> planes de adaptación, reducción de emisiones, alertas tempranas y transición justa.</p></article>
+                  <article class="ods-panel" id="ods-panel-14" role="tabpanel" aria-labelledby="ods-tab-14" data-ods-panel="14" hidden><span class="module-card__index">VIDA SUBMARINA</span><h4>Océanos sanos, futuros posibles</h4><p>Conservar y usar sosteniblemente océanos y recursos marinos. La meta 14.1 se centra en reducir la contaminación marina, especialmente residuos y nutrientes de origen terrestre.</p><p><b>En la práctica:</b> prevenir plásticos y vertidos, proteger hábitats y apoyar pesca sostenible basada en ciencia y gestión eficaz.</p></article>
+                </div>
+              </div>
+              <p class="journey-source">Referencias: ONU, Agenda 2030 y ODS; marco 10YFP/One Planet Network; MITECO, España Circular 2030.</p>
+            </article>
+
+            <article class="journey-chapter" id="criterios-asg" data-story-scene="asg" aria-labelledby="asg-title">
+              <p class="eyebrow"><span class="section-index">MÓDULO 04</span> Criterios ASG e integración sectorial</p>
+              <h3 id="asg-title">Cambiar el sistema<br /><span class="serif-accent">desde dentro.</span></h3>
+              <p class="journey-chapter__lead">ASG (ambiental, social y gobernanza; ESG en inglés) es un marco para identificar, gestionar y comunicar impactos, riesgos y oportunidades de una organización. No es sinónimo de sostenibilidad ni una garantía automática de buen desempeño.</p>
+              <div class="module-card-grid module-card-grid--three">
+                <article class="module-card"><span class="module-card__index">A / AMBIENTAL</span><h4>Dependencias e impactos</h4><p>Clima, energía, agua, contaminación, materiales, biodiversidad y circularidad. Definir indicadores y límites de medición.</p></article>
+                <article class="module-card"><span class="module-card__index">S / SOCIAL</span><h4>Personas y derechos</h4><p>Condiciones laborales, salud y seguridad, diversidad, comunidades afectadas, cadena de suministro y debida diligencia.</p></article>
+                <article class="module-card"><span class="module-card__index">G / GOBERNANZA</span><h4>Cómo se decide</h4><p>Responsabilidades del consejo, controles, ética, transparencia, participación y gestión de conflictos de interés.</p></article>
+              </div>
+              <p>Integrar ASG requiere responsabilidades claras, datos trazables, objetivos verificables y diálogo con grupos afectados. La materialidad puede considerar impactos de la organización en personas y naturaleza, así como riesgos y oportunidades que afectan a la organización; el marco de reporte aplicable determina los requisitos concretos.</p>
+              <h4 class="module-subhead">Una transición distinta en cada sector</h4>
+              <div class="sector-list">
+                <article><span class="sector-list__index">01</span><div><h4>Sector primario · producir cuidando la base natural</h4><p>Agricultura regenerativa y conservación de suelos; gestión eficiente del agua; pesca conforme a límites científicos y trazabilidad; gestión forestal responsable y protección de hábitats.</p><small>Preguntas: ¿mejora el suelo?, ¿se conserva agua?, ¿qué ocurre con la biodiversidad y las condiciones laborales?</small></div></article>
+                <article><span class="sector-list__index">02</span><div><h4>Sector secundario · diseñar y fabricar con menos impacto</h4><p>Ecoeficiencia, sustitución de sustancias peligrosas, ecodiseño de envases, prevención de residuos y sistemas de gestión ambiental. ISO 14001 especifica requisitos para un sistema de gestión ambiental; certificarse evalúa el sistema, no convierte por sí sola cada producto en “sostenible”.</p><small>Preguntas: ¿se alarga la vida útil?, ¿se reduce energía y material?, ¿hay reparación y recuperación?</small></div></article>
+                <article><span class="sector-list__index">03</span><div><h4>Sector terciario · servicios responsables y transparentes</h4><p>Compras éticas, accesibilidad, eficiencia de edificios y servicios digitales, protección de datos, atención a trabajadores y gobernanza transparente.</p><small>Preguntas: ¿quién queda fuera?, ¿cómo se verifican proveedores y compromisos?, ¿se informa con evidencia?</small></div></article>
+              </div>
+              <div class="module-callout"><strong>Medir sin perder el contexto</strong><p>Una métrica útil tiene alcance, unidad, periodo, fuente y límites declarados. Comparar organizaciones requiere cautela: cambian sectores, cadenas de valor, metodologías y marcos de divulgación.</p></div>
+              <p class="journey-source">Referencias: ISO 14001 (sistemas de gestión ambiental); GRI; IFRS Foundation/ISSB; normativa aplicable en cada jurisdicción.</p>
+            </article>
+
+            <article class="journey-chapter" id="ecodiseno" data-story-scene="design" aria-labelledby="design-title">
+              <p class="eyebrow"><span class="section-index">MÓDULO 05</span> Economía circular, ecodiseño y producción responsable</p>
+              <h3 id="design-title">Que el residuo<br /><span class="serif-accent">sea un comienzo.</span></h3>
+              <p class="journey-chapter__lead">La economía circular busca eliminar residuos y contaminación desde el diseño, mantener productos y materiales en uso y regenerar la naturaleza. El diseño determina gran parte de los impactos y opciones disponibles durante el ciclo de vida.</p>
+              <div class="product-inspector" id="product-inspector" data-product="bottle">
+                <div class="product-inspector__viewport">
+                  <canvas id="product-canvas" role="img" aria-label="Modelo tridimensional interactivo de una botella reutilizable">Modelo 3D educativo de un producto circular.</canvas>
+                  <div class="product-inspector__tag"><span class="planet-stage__signal"></span><span id="product-name">Botella reparable</span></div>
+                  <span class="product-inspector__coordinates" aria-hidden="true">PRODUCT LAB / 01</span>
+                </div>
+                <div class="product-inspector__controls" role="group" aria-label="Selecciona un producto circular">
+                  <button type="button" data-product-select="bottle" aria-pressed="true">Botella reparable</button>
+                  <button type="button" data-product-select="lamp" aria-pressed="false">Lámpara modular</button>
+                  <button type="button" data-product-select="crate" aria-pressed="false">Envase retornable</button>
+                </div>
+                <p class="product-inspector__description" id="product-description" aria-live="polite">Cuerpo reutilizable, tapa reemplazable y piezas separables para facilitar la reparación.</p>
+                <p class="product-inspector__hint">Elige un diseño para seguir el vuelo de cámara. Arrastra el puntero sobre el modelo.</p>
+              </div>
+              <h4 class="module-subhead">Dos ciclos, estrategias diferentes</h4>
+              <p>En los ciclos biológicos, materiales apropiados pueden volver a la biosfera bajo condiciones seguras. En los ciclos técnicos, productos y materiales se mantienen en uso mediante mantenimiento, reparación, reutilización, reacondicionamiento y reciclaje. Conservar producto y función suele retener más valor que recuperar solo la materia.</p>
+              <div class="flow-diagram" data-particle-diagram>
+                <svg viewBox="0 0 420 250" role="img" aria-labelledby="flow-title flow-description">
+                  <title id="flow-title">Ciclos técnico y biológico de materiales</title><desc id="flow-description">Dos recorridos circulares separados muestran cómo mantener productos en uso y cómo devolver materiales biológicos al sistema natural de forma segura.</desc>
+                  <defs><marker id="flow-arrow-tech" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8" fill="none" stroke="#bfd896" stroke-width="1.5" /></marker><marker id="flow-arrow-bio" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8" fill="none" stroke="#8dbba0" stroke-width="1.5" /></marker></defs>
+                  <g class="particle-flow"><path class="flow-track" data-flow-path="technical" d="M30 74 C55 25 139 24 174 72 C202 111 173 151 126 151 C77 151 49 122 30 74Z" marker-end="url(#flow-arrow-tech)" /><circle class="flow-node" cx="48" cy="55" r="25" /><circle class="flow-node" cx="143" cy="55" r="25" /><circle class="flow-node" cx="133" cy="127" r="25" /><circle class="journey-particle" r="4" /><circle class="journey-particle" r="3" /><text x="48" y="58">Diseñar</text><text x="143" y="58">Usar</text><text x="133" y="124"><tspan x="133">Reparar</tspan><tspan x="133" dy="12">/ renovar</tspan></text></g>
+                  <g class="particle-flow"><path class="flow-track flow-track--bio" data-flow-path="biological" d="M246 74 C271 25 355 24 390 72 C418 111 389 151 342 151 C293 151 265 122 246 74Z" marker-end="url(#flow-arrow-bio)" /><circle class="flow-node flow-node--bio" cx="264" cy="55" r="25" /><circle class="flow-node flow-node--bio" cx="359" cy="55" r="25" /><circle class="flow-node flow-node--bio" cx="349" cy="127" r="25" /><circle class="journey-particle journey-particle--bio" r="4" /><circle class="journey-particle journey-particle--bio" r="3" /><text x="264" y="58">Cultivar</text><text x="359" y="58">Usar</text><text x="349" y="124"><tspan x="349">Compostar*</tspan><tspan x="349" dy="12">con control</tspan></text></g>
+                  <text class="flow-label" x="102" y="203">CICLO TÉCNICO</text><text class="flow-label" x="317" y="203">CICLO BIOLÓGICO</text>
+                </svg>
+                <p class="flow-diagram__note">*La biodegradabilidad depende del material y de condiciones concretas. “Biodegradable” no significa que pueda abandonarse en la naturaleza ni que se composte en cualquier instalación.</p>
+              </div>
+              <div class="module-card-grid module-card-grid--two">
+                <article class="module-card"><span class="module-card__index">ECODISEÑO</span><h4>Durabilidad, reparación y derecho a reparar</h4><p>Diseñar para mantenimiento, repuestos, desmontaje y actualización alarga la vida útil. El Reglamento (UE) 2024/1781 establece un marco de ecodiseño para productos sostenibles, con requisitos que se concretan progresivamente por grupos de productos. La Directiva (UE) 2024/1799 sobre reparación debe aplicarse desde el 31 de julio de 2026; sus obligaciones se vinculan a categorías de bienes cubiertas por requisitos de reparabilidad en actos de la UE, no a cualquier producto sin excepción.</p></article>
+                <article class="module-card"><span class="module-card__index">MODELOS CIRCULARES</span><h4>El valor puede estar en el servicio</h4><p>Reutilización y recarga; reparación y reacondicionamiento; segunda vida y reventa; alquiler o producto como servicio; logística inversa y recuperación responsable de materiales.</p></article>
+              </div>
+              <h4 class="module-subhead">Análisis PESTEL aplicado a una botella reutilizable</h4>
+              <p>Explora cómo factores externos pueden habilitar o dificultar un producto circular. PESTEL no sustituye un análisis de ciclo de vida ni una evaluación de impacto.</p>
+              <div class="pestel-explorer" id="pestel-explorer">
+                <div class="pestel-tabs" role="tablist" aria-label="Factores PESTEL del ciclo de vida"><button type="button" role="tab" id="pestel-tab-p" aria-controls="pestel-panel-p" aria-selected="true" data-pestel="p">P</button><button type="button" role="tab" id="pestel-tab-e" aria-controls="pestel-panel-e" aria-selected="false" tabindex="-1" data-pestel="e">E</button><button type="button" role="tab" id="pestel-tab-s" aria-controls="pestel-panel-s" aria-selected="false" tabindex="-1" data-pestel="s">S</button><button type="button" role="tab" id="pestel-tab-t" aria-controls="pestel-panel-t" aria-selected="false" tabindex="-1" data-pestel="t">T</button><button type="button" role="tab" id="pestel-tab-e2" aria-controls="pestel-panel-e2" aria-selected="false" tabindex="-1" data-pestel="e2">E</button><button type="button" role="tab" id="pestel-tab-l" aria-controls="pestel-panel-l" aria-selected="false" tabindex="-1" data-pestel="l">L</button></div>
+                <div class="pestel-panels" aria-live="polite">
+                  <article id="pestel-panel-p" role="tabpanel" aria-labelledby="pestel-tab-p" data-pestel-panel="p"><b>Político</b><p>¿Hay políticas de prevención de residuos, contratación pública verde o sistemas de depósito y retorno que faciliten la reutilización?</p></article>
+                  <article id="pestel-panel-e" role="tabpanel" aria-labelledby="pestel-tab-e" data-pestel-panel="e" hidden><b>Económico</b><p>¿Cómo afectan el coste de materiales, reparación, logística inversa y número real de usos al coste total?</p></article>
+                  <article id="pestel-panel-s" role="tabpanel" aria-labelledby="pestel-tab-s" data-pestel-panel="s" hidden><b>Social</b><p>¿Es accesible, segura e inclusiva? ¿Qué hábitos, higiene, empleo y condiciones laborales implica su cadena de suministro?</p></article>
+                  <article id="pestel-panel-t" role="tabpanel" aria-labelledby="pestel-tab-t" data-pestel-panel="t" hidden><b>Tecnológico</b><p>¿Hay materiales duraderos, sistemas de lavado eficientes, trazabilidad y diseño que permita reparar o sustituir componentes?</p></article>
+                  <article id="pestel-panel-e2" role="tabpanel" aria-labelledby="pestel-tab-e2" data-pestel-panel="e2" hidden><b>Ambiental (Environmental)</b><p>¿Qué impactos tienen extracción, fabricación, transporte, uso, lavado y fin de vida? Comparar escenarios y ciclos de uso.</p></article>
+                  <article id="pestel-panel-l" role="tabpanel" aria-labelledby="pestel-tab-l" data-pestel-panel="l" hidden><b>Legal</b><p>¿Qué requisitos de seguridad alimentaria, envases, residuos, información ambiental y reparabilidad aplican en el mercado?</p></article>
+                </div>
+              </div>
+              <h4 class="module-subhead">Empresas con propósito y diseño centrado en sistemas</h4>
+              <p>B Corp es una certificación privada de B Lab; no equivale a una forma jurídica. Las Sociedades de Beneficio e Interés Común (SBIC) son una figura reconocida en España por la Ley 18/2022, distinta de la certificación; consulta la normativa y su desarrollo aplicable antes de tomar decisiones societarias.</p>
+              <div class="design-steps" aria-label="Etapas iterativas de Design Thinking Circular"><div><span>01</span><b>Entender</b><small>Personas, sistema y flujos</small></div><div><span>02</span><b>Definir</b><small>Problema y oportunidad</small></div><div><span>03</span><b>Hacer</b><small>Ideas, prototipos y prueba</small></div><div><span>04</span><b>Lanzar</b><small>Medir, aprender, iterar</small></div></div>
+              <p>El Design Thinking Circular adaptado de marcos de Ellen MacArthur Foundation/IDEO sitúa el producto en un sistema; sus etapas son iterativas, no una secuencia rígida.</p>
+              <div class="module-callout"><strong>Herramientas de reporte: no son intercambiables</strong><p><b>ISO 14001</b> aborda sistemas de gestión ambiental; <b>ISO 37000:2021</b> ofrece orientación sobre gobernanza de organizaciones. <b>GRI</b> informa impactos en economía, medio ambiente y personas. Los estándares <b>SASB</b> son específicos por industria y están bajo responsabilidad de la IFRS Foundation/ISSB. <b>IFRS S1 y S2</b> establecen divulgación de riesgos y oportunidades de sostenibilidad y clima para usuarios de información financiera. El grupo <b>TCFD</b> concluyó su labor en 2023; sus recomendaciones se incorporaron al trabajo de ISSB y sus divulgaciones climáticas se reflejan en IFRS S2.</p></div>
+              <h4 class="module-subhead">Simulador de hábitos: explora escenarios</h4>
+              <p>Cambia las opciones para comparar un índice pedagógico ilustrativo. Reflexiona además sobre factores colectivos: transporte público, vivienda, regulación, oferta y acceso a alternativas.</p>
+              <form class="habit-form habit-form--journey" id="habit-form">
+                <fieldset class="habit-group"><legend><span class="habit-icon" aria-hidden="true">↗</span><span><strong>Movilidad</strong><small>Una elección frecuente</small></span></legend><label class="select-wrap"><span class="sr-only">Movilidad habitual</span><select name="transport"><option value="5">A pie o en bici</option><option value="15">Transporte público</option><option value="35">Coche particular</option><option value="45">Vuelos frecuentes</option></select><span class="select-arrow" aria-hidden="true">⌄</span></label></fieldset>
+                <fieldset class="habit-group"><legend><span class="habit-icon" aria-hidden="true">✳</span><span><strong>Alimentación</strong><small>Patrón general</small></span></legend><label class="select-wrap"><span class="sr-only">Patrón alimentario habitual</span><select name="food"><option value="5">Más vegetal y de temporada</option><option value="15">Variado, con poca carne</option><option value="30">Carne y lácteos frecuentes</option></select><span class="select-arrow" aria-hidden="true">⌄</span></label></fieldset>
+                <fieldset class="habit-group"><legend><span class="habit-icon" aria-hidden="true">◌</span><span><strong>Energía del hogar</strong><small>Origen y eficiencia</small></span></legend><label class="select-wrap"><span class="sr-only">Energía y eficiencia del hogar</span><select name="energy"><option value="5">Renovable y eficiente</option><option value="15">Consumo moderado</option><option value="30">Alta demanda, sin mejoras</option></select><span class="select-arrow" aria-hidden="true">⌄</span></label></fieldset>
+              </form>
+              <div class="simulator-result simulator-result--journey"><div class="impact-gauge" role="img" aria-label="Índice didáctico de impacto: 14 sobre 100"><svg viewBox="0 0 180 180" aria-hidden="true"><circle class="impact-gauge__track" cx="90" cy="90" r="76" /><circle class="impact-gauge__value" cx="90" cy="90" r="76" /></svg><div class="impact-gauge__label"><span id="impact-score">14</span><small>/ 100</small></div></div><div><p class="result-kicker">Índice didáctico</p><h4 id="impact-message" aria-live="polite">Escenario de menor índice</h4><p class="result-copy" id="impact-detail">Las opciones seleccionadas suman menos puntos en este ejercicio; no equivalen a una huella calculada.</p></div></div>
+              <p class="simulator-disclaimer">No calcula una huella personal ni equivale a kg de CO₂e. Valores ilustrativos, no mediciones ni recomendaciones individualizadas.</p>
+              <p class="journey-source">Referencias: Fundación Ellen MacArthur/IDEO; Reglamentos (UE) 2024/1781 y Directiva (UE) 2024/1799; Ley 18/2022; ISO, GRI, IFRS Foundation.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="glossary-section" id="glosario" aria-labelledby="glossary-title">
+        <div class="section-shell">
+          <div class="section-heading reveal"><div><p class="eyebrow eyebrow--light"><span class="section-index">APOYO</span> Palabras para transformar</p><h2 id="glossary-title">Un pequeño<br /><span class="serif-accent">glosario vivo.</span></h2></div><p class="section-heading__aside section-heading__aside--light">Abre cada concepto. Entender el lenguaje permite formular mejores preguntas y reconocer soluciones y límites.</p></div>
+          <div class="glossary-grid">
+            <details class="glossary-card reveal"><summary><span class="glossary-card__number">01</span><span class="glossary-card__term">Descarbonización</span><span class="glossary-card__plus" aria-hidden="true">+</span></summary><p>Reducción de emisiones de gases de efecto invernadero asociadas a actividades humanas, mediante cambios en energía, transporte, industria, uso del suelo y consumo.</p></details>
+            <details class="glossary-card reveal"><summary><span class="glossary-card__number">02</span><span class="glossary-card__term">Huella hídrica</span><span class="glossary-card__plus" aria-hidden="true">+</span></summary><p>Indicador del agua dulce usada y contaminada para producir bienes y servicios, considerando sus dimensiones azul, verde y gris y el lugar donde ocurre el uso.</p></details>
+            <details class="glossary-card reveal"><summary><span class="glossary-card__number">03</span><span class="glossary-card__term">Energías renovables</span><span class="glossary-card__plus" aria-hidden="true">+</span></summary><p>Energía obtenida de fuentes que se reponen naturalmente, como la solar, eólica, hidráulica o geotérmica. Su despliegue también debe considerar impactos sobre territorios y comunidades.</p></details>
+            <details class="glossary-card reveal"><summary><span class="glossary-card__number">04</span><span class="glossary-card__term">Obsolescencia programada</span><span class="glossary-card__plus" aria-hidden="true">+</span></summary><p>Diseño deliberado de productos para limitar su vida útil o incentivar su sustitución. La durabilidad, reparabilidad y disponibilidad de repuestos ayudan a prolongar el uso.</p></details>
+            <details class="glossary-card reveal"><summary><span class="glossary-card__number">05</span><span class="glossary-card__term">Justicia climática</span><span class="glossary-card__plus" aria-hidden="true">+</span></summary><p>Enfoque que reconoce que responsabilidades e impactos de la crisis climática se distribuyen de forma desigual y que las respuestas deben proteger derechos y promover equidad.</p></details>
+            <details class="glossary-card reveal"><summary><span class="glossary-card__number">06</span><span class="glossary-card__term">Biodiversidad</span><span class="glossary-card__plus" aria-hidden="true">+</span></summary><p>Variedad de la vida en sus distintos niveles: diversidad genética, de especies y de ecosistemas, junto con las relaciones que sostienen su funcionamiento.</p></details>
+            <details class="glossary-card reveal"><summary><span class="glossary-card__number">07</span><span class="glossary-card__term">Materialidad ASG</span><span class="glossary-card__plus" aria-hidden="true">+</span></summary><p>Proceso para determinar qué temas de sostenibilidad son relevantes según el marco de reporte y el propósito del análisis; puede considerar impactos y efectos financieros.</p></details>
+            <details class="glossary-card reveal"><summary><span class="glossary-card__number">08</span><span class="glossary-card__term">Ecodiseño</span><span class="glossary-card__plus" aria-hidden="true">+</span></summary><p>Integración de consideraciones ambientales en el diseño y desarrollo de productos, servicios o sistemas para reducir impactos a lo largo de su ciclo de vida.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="sources-section section-shell" id="fuentes" aria-labelledby="sources-title">
+        <div class="sources-section__intro reveal">
+          <p class="eyebrow"><span class="section-index">REFERENCIAS</span> Para profundizar</p>
+          <div class="sources-section__heading">
+            <h2 id="sources-title">Fuentes para<br /><span class="serif-accent">ir más lejos.</span></h2>
+            <p>Organizadas por tema y numeradas del 01 al 21 para localizarlas fácilmente. Comprueba la versión vigente de cada normativa y estándar.</p>
+          </div>
+        </div>
+        <div class="source-groups">
+          <details class="source-group reveal" open>
+            <summary aria-controls="source-group-agendas">
+              <span class="source-group__number">01</span>
+              <span class="source-group__label"><strong>Agendas y acuerdos globales</strong><small>Los marcos que orientan la acción colectiva</small></span>
+              <span class="source-group__count">4 fuentes</span>
+              <span class="source-group__toggle" aria-hidden="true">+</span>
+            </summary>
+            <ol class="source-grid" id="source-group-agendas">
+              <li class="reveal"><div class="source-card__meta"><span class="source-card__number">01</span><span class="source-card__topic">AGENDA GLOBAL</span></div><strong>Naciones Unidas</strong><p>Agenda 2030, 17 ODS, metas y antecedentes ODM.</p><a href="https://sdgs.un.org/goals" target="_blank" rel="noopener noreferrer">Consultar fuente <span aria-hidden="true">↗</span></a></li>
+              <li class="reveal"><div class="source-card__meta"><span class="source-card__number">02</span><span class="source-card__topic">CLIMA</span></div><strong>CMNUCC</strong><p>Texto y objetivos del Acuerdo de París.</p><a href="https://unfccc.int/process-and-meetings/the-paris-agreement" target="_blank" rel="noopener noreferrer">Consultar fuente <span aria-hidden="true">↗</span></a></li>
+              <li class="reveal"><div class="source-card__meta"><span class="source-card__number">14</span><span class="source-card__topic">DESARROLLO SOSTENIBLE</span></div><strong>Comisión Brundtland · Naciones Unidas</strong><p><em>Nuestro futuro común</em> (1987), informe de referencia sobre desarrollo sostenible.</p><a href="https://sustainabledevelopment.un.org/content/documents/5987our-common-future.pdf" target="_blank" rel="noopener noreferrer">Consultar fuente <span aria-hidden="true">↗</span></a></li>
+              <li class="reveal"><div class="source-card__meta"><span class="source-card__number">16</span><span class="source-card__topic">PRODUCCIÓN RESPONSABLE</span></div><strong>One Planet Network</strong><p>Programas y aplicación del Marco Decenal de Consumo y Producción Sostenibles.</p><a href="https://www.oneplanetnetwork.org/about" target="_blank" rel="noopener noreferrer">Consultar fuente <span aria-hidden="true">↗</span></a></li>
+            </ol>
+          </details>
+          <details class="source-group reveal">
+            <summary aria-controls="source-group-planet">
+              <span class="source-group__number">02</span>
+              <span class="source-group__label"><strong>Clima, biodiversidad y salud</strong><small>Conocimiento científico y conservación</small></span>
+              <span class="source-group__count">7 fuentes</span>
+              <span class="source-group__toggle" aria-hidden="true">+</span>
+            </summary>
+            <ol class="source-grid" id="source-group-planet">
+              <li class="reveal"><div class="source-card__meta"><span class="source-card__number">03</span><span class="source-card__topic">CAMBIO CLIMÁTICO</span></div><strong>IPCC (2023)</strong><p>Informe de síntesis AR6 sobre cambio climático.</p><a href="https://www.ipcc.ch/report/ar6/syr/" target="_blank" rel="noopener noreferrer">Consultar fuente <span aria-hidden="true">↗</span></a></li>
+              <li class="reveal"><div class="source-card__meta"><span class="source-card__number">04</span><span class="source-card__topic">BIODIVERSIDAD</span></div><strong>IPBES (2019)</strong><p>Evaluación mundial sobre biodiversidad y servicios de los ecosistemas.</p><a href="https://ipbes.net/global-assessment" target="_blank" rel="noopener noreferrer">Consultar fuente <span aria-hidden="true">↗</span></a></li>
+              <li class="reveal"><div class="source-card__meta"><span class="source-card__number">05</span><span class="source-card__topic">NATURALEZA</span></div><strong>Convenio sobre Diversidad Biológica</strong><p>Marco Mundial de Biodiversidad Kunming–Montreal.</p><a href="https://www.cbd.int/gbf" target="_blank" rel="noopener noreferrer">Consultar fuente <span aria-hidden="true">↗</span></a></li>
+              <li class="reveal"><div class="source-card__meta"><span class="source-card__number">06</span><span class="source-card__topic">SALUD PLANETARIA</span></div><strong>OMS y One Health</strong><p>Enfoque integrado de salud humana, animal y ambiental.</p><a href="https://www.who.int/health-topics/one-health" target="_blank" rel="noopener noreferrer">Consultar fuente <span aria-hidden="true">↗</span></a></li>
+              <li class="reveal"><div class="source-card__meta"><span class="source-card__number">08</span><span class="source-card__topic">LEGISLACIÓN ESPAÑOLA</span></div><strong>BOE · Real Decreto 139/2011</strong><p>LESRPE y Catálogo Español de Especies Amenazadas; consultar texto consolidado.</p><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2011-3582" target="_blank" rel="noopener noreferrer">Consultar fuente <span aria-hidden="true">↗</span></a></li>
+              <li class="reveal"><div class="source-card__meta"><span class="source-card__number">15</span><span class="source-card__topic">CONSERVACIÓN</span></div><strong>Comisión Europea</strong><p>Red Natura 2000 y conservación de hábitats y especies.</p><a href="https://environment.ec.europa.eu/topics/nature-and-biodiversity/natura-2000_en" target="_blank" rel="noopener noreferrer">Consultar fuente <span aria-hidden="true">↗</span></a></li>
+              <li class="reveal"><div class="source-card__meta"><span class="source-card__number">21</span><span class="source-card__topic">OBSERVACIÓN TERRESTRE</span></div><strong>NASA Earth Observatory</strong><p>La vista del curso usa Blue Marble: Next Generation (2004); el Explorador carga un mapa base de alta resolución sin nubes y oculta la capa animada al acercar.</p><a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/" target="_blank" rel="noopener noreferrer">Consultar mapas base NASA <span aria-hidden="true">↗</span></a></li>
+            </ol>
+          </details>
+          <details class="source-group reveal">
+            <summary aria-controls="source-group-circular">
+              <span class="source-group__number">03</span>
+              <span class="source-group__label"><strong>Economía circular y ecodiseño</strong><small>Productos, materiales y reparación</small></span>
+              <span class="source-group__count">4 fuentes</span>
+              <span class="source-group__toggle" aria-hidden="true">+</span>
+            </summary>
+            <ol class="source-grid" id="source-group-circular">
+              <li class="reveal"><div class="source-card__meta"><span class="source-card__number">07</span><span class="source-card__topic">ESTRATEGIA ESPAÑOLA</span></div><strong>MITECO</strong><p>Estrategia Española de Economía Circular, España Circular 2030.</p><a href="https://www.miteco.gob.es/es/calidad-y-evaluacion-ambiental/temas/economia-circular/estrategia-espaniola-economia-circular.html" target="_blank" rel="noopener noreferrer">Consultar fuente <span aria-hidden="true">↗</span></a></li>
+              <li class="reveal"><div class="source-card__meta"><span class="source-card__number">09</span><span class="source-card__topic">ECODISEÑO</span></div><strong>Unión Europea · ecodiseño</strong><p>Reglamento (UE) 2024/1781 sobre diseño ecológico de productos sostenibles.</p><a href="https://eur-lex.europa.eu/eli/reg/2024/1781/oj" target="_blank" rel="noopener noreferrer">Consultar fuente <span aria-hidden="true">↗</span></a></li>
+              <li class="reveal"><div class="source-card__meta"><span class="source-card__number">10</span><span class="source-card__topic">DERECHO A REPARAR</span></div><strong>Unión Europea · reparación</strong><p>Directiva (UE) 2024/1799 para promover la reparación de bienes.</p><a href="https://eur-lex.europa.eu/eli/dir/2024/1799/oj" target="_blank" rel="noopener noreferrer">Consultar fuente <span aria-hidden="true">↗</span></a></li>
+              <li class="reveal"><div class="source-card__meta"><span class="source-card__number">11</span><span class="source-card__topic">DISEÑO CIRCULAR</span></div><strong>Fundación Ellen MacArthur</strong><p>Principios de economía circular y ciclos técnicos y biológicos.</p><a href="https://www.ellenmacarthurfoundation.org/topics/circular-economy-introduction/overview" target="_blank" rel="noopener noreferrer">Consultar fuente <span aria-hidden="true">↗</span></a></li>
+            </ol>
+          </details>
+          <details class="source-group reveal">
+            <summary aria-controls="source-group-asg">
+              <span class="source-group__number">04</span>
+              <span class="source-group__label"><strong>ASG, gobernanza y reporte</strong><small>Estándares, transparencia y propósito</small></span>
+              <span class="source-group__count">6 fuentes</span>
+              <span class="source-group__toggle" aria-hidden="true">+</span>
+            </summary>
+            <ol class="source-grid" id="source-group-asg">
+              <li class="reveal"><div class="source-card__meta"><span class="source-card__number">12</span><span class="source-card__topic">GESTIÓN Y REPORTE</span></div><strong>ISO, GRI e IFRS Foundation</strong><p>Gestión ambiental, gobernanza y marcos de divulgación de sostenibilidad.</p><a href="https://www.iso.org/iso-14001-environmental-management.html" target="_blank" rel="noopener noreferrer">ISO 14001 <span aria-hidden="true">↗</span></a></li>
+              <li class="reveal"><div class="source-card__meta"><span class="source-card__number">13</span><span class="source-card__topic">ESTÁNDARES ISSB</span></div><strong>IFRS Foundation · ISSB</strong><p>Estándares SASB, IFRS S1/S2 y legado de TCFD.</p><a href="https://www.ifrs.org/groups/international-sustainability-standards-board/" target="_blank" rel="noopener noreferrer">Consultar fuente <span aria-hidden="true">↗</span></a></li>
+              <li class="reveal"><div class="source-card__meta"><span class="source-card__number">17</span><span class="source-card__topic">IMPACTO</span></div><strong>GRI</strong><p>Estándares para informar impactos en economía, medio ambiente y personas.</p><a href="https://www.globalreporting.org/standards/" target="_blank" rel="noopener noreferrer">Consultar fuente <span aria-hidden="true">↗</span></a></li>
+              <li class="reveal"><div class="source-card__meta"><span class="source-card__number">18</span><span class="source-card__topic">EMPRESAS CON PROPÓSITO</span></div><strong>BOE · Ley 18/2022</strong><p>Marco legal español que reconoce las Sociedades de Beneficio e Interés Común.</p><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2022-15818" target="_blank" rel="noopener noreferrer">Consultar fuente <span aria-hidden="true">↗</span></a></li>
+              <li class="reveal"><div class="source-card__meta"><span class="source-card__number">19</span><span class="source-card__topic">CERTIFICACIÓN</span></div><strong>B Lab</strong><p>Información sobre la certificación privada B Corp.</p><a href="https://www.bcorporation.net/en-us/certification/" target="_blank" rel="noopener noreferrer">Consultar fuente <span aria-hidden="true">↗</span></a></li>
+              <li class="reveal"><div class="source-card__meta"><span class="source-card__number">20</span><span class="source-card__topic">GOBERNANZA</span></div><strong>ISO 37000:2021</strong><p>Orientación internacional para la gobernanza de organizaciones.</p><a href="https://www.iso.org/standard/65036.html" target="_blank" rel="noopener noreferrer">Consultar fuente <span aria-hidden="true">↗</span></a></li>
+            </ol>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="section-shell site-footer__inner"><a class="brand brand--footer" href="#inicio"><span class="brand__mark" aria-hidden="true">↗</span><span>eco<span class="brand__light">lógica</span></span></a><p>Aprender para transformar.<br /><span>Una experiencia educativa sobre sostenibilidad.</span></p><a class="back-to-top" href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a></div></footer>
+    <div class="page-curtain" id="page-curtain" aria-hidden="true">
+      <svg class="page-curtain__shape" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="page-curtain__wave" d="M0 -80 C220 30 380 -35 620 -10 C860 15 1120 55 1440 -45 L1440 1000 L0 1000 Z" />
+      </svg>
+      <div class="page-curtain__content">
+        <span class="page-curtain__index" id="page-curtain-index">01 / 05</span>
+        <p class="page-curtain__title" id="page-curtain-title">Fundamentos y transición económica</p>
+        <span class="page-curtain__brand">ECO·LÓGICA · UN VIAJE POR SISTEMAS VIVOS</span>
+      </div>
+    </div>
+    <p class="page-transition-announcer" id="page-transition-announcer" aria-live="polite" aria-atomic="true"></p>
+  </body>
+</html>

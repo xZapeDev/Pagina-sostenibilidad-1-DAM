@@ -1,0 +1,19 @@
+:root {
+  color-scheme: light;
+  --paper: #f5f4ec;
+  --paper-deep: #ebeade;
+  --ink: #1d342b;
+  --ink-soft: #55665a;
+  --forest: #24483a;
+  --forest-deep: #18372e;
+  --moss: #718967;
+  --leaf: #c6d59c;
+  --lime: #dce8b6;
+  --clay: #d79a7b;
+  --line: rgba(36, 72, 58, 0.18);
+  --white: #fffef9;
+  --font-sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --content: 1160px;
+  --ease-out: cubic-bezier(0.2, 0.75, 0.25, 1);
+}

@@ -1,0 +1,2 @@
+.reading-progress { position: fixed; z-index: 10; top: 0; right: 0; left: 0; height: 3px; pointer-events: none; }
+.reading-progress__bar { display: block; width: 100%; height: 100%; background: var(--moss); transform: scaleX(0); transform-origin: left center; will-change: transform; }
